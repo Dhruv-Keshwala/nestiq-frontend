@@ -1,0 +1,806 @@
+/* ════════════════════════════════════════════════════════════════
+   NESTIQ — Auth Page Styles
+   Ported from the original nestiq-auth.html. Design tokens
+   (colors, radii) live in index.css; everything page-specific to
+   the login/signup screen lives here, scoped under .auth-page so
+   it can't leak onto the dashboard or other future pages.
+   ════════════════════════════════════════════════════════════════ */
+
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Ambient page backdrop — matches NESTIQ's deep-violet atmosphere */
+.auth-page::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 18% 20%, rgba(108, 99, 255, 0.16) 0%, transparent 55%),
+    radial-gradient(circle at 85% 80%, rgba(139, 124, 255, 0.12) 0%, transparent 55%),
+    var(--bg-page);
+  z-index: 0;
+}
+
+
+    
+
+    
+
+    
+
+
+    /* ── Ambient page backdrop — matches NESTIQ's deep-violet atmosphere ── */
+    
+
+    /* ════════════════════════════════════
+       ENTRANCE MOTION
+    ════════════════════════════════════ */
+    @keyframes shellIn {
+      from {
+        opacity: 0;
+        transform: translateY(28px) scale(0.985);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes riseIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideRight {
+      from {
+        opacity: 0;
+        transform: translateX(-16px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    /* ── Liquid orb drift — the signature element, echoes the hero's
+         Three.js liquid motif but as lightweight ambient CSS ── */
+    @keyframes orbDrift1 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33%      { transform: translate(26px, -34px) scale(1.08); }
+      66%      { transform: translate(-18px, 22px) scale(0.94); }
+    }
+
+    @keyframes orbDrift2 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      40%      { transform: translate(-30px, 28px) scale(1.1); }
+      75%      { transform: translate(20px, -16px) scale(0.92); }
+    }
+
+    @keyframes orbPulse {
+      0%, 100% { opacity: 0.55; }
+      50%      { opacity: 0.85; }
+    }
+
+    /* ════════════════════════════════════
+       SHELL
+    ════════════════════════════════════ */
+    .shell {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      width: 100%;
+      max-width: 980px;
+      min-height: 620px;
+      border-radius: var(--radius-shell);
+      overflow: hidden;
+      background: var(--bg-card);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border: 1px solid var(--border-glass);
+      box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.55),
+        0 0 0 1px rgba(108, 99, 255, 0.10),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      animation: shellIn 0.7s cubic-bezier(.22, 1, .36, 1) both;
+    }
+
+    /* ════════════════════════════════════
+       LEFT — BRAND PANEL
+    ════════════════════════════════════ */
+    .brand-panel {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      padding: 44px 38px;
+      background: linear-gradient(165deg, #14122a 0%, #0d0c1e 100%);
+      border-right: 1px solid var(--border-sub);
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(54px);
+      pointer-events: none;
+    }
+
+    .orb-1 {
+      width: 320px;
+      height: 320px;
+      background: var(--accent-grad);
+      top: -100px;
+      left: -90px;
+      animation: orbDrift1 16s ease-in-out infinite, orbPulse 9s ease-in-out infinite;
+    }
+
+    .orb-2 {
+      width: 260px;
+      height: 260px;
+      background: radial-gradient(circle, #A78BFA 0%, #6C63FF 60%, transparent 100%);
+      bottom: -80px;
+      right: -70px;
+      animation: orbDrift2 20s ease-in-out infinite, orbPulse 11s ease-in-out infinite;
+      animation-delay: -4s;
+    }
+
+    .orb-3 {
+      width: 180px;
+      height: 180px;
+      background: radial-gradient(circle, #8B7CFF 0%, transparent 70%);
+      top: 46%;
+      left: 50%;
+      opacity: 0.4;
+      animation: orbDrift1 24s ease-in-out infinite reverse;
+      animation-delay: -10s;
+    }
+
+    .grain-overlay {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 18px 18px;
+      pointer-events: none;
+    }
+
+    .brand-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 36px;
+      animation: slideRight 0.6s cubic-bezier(.22, 1, .36, 1) 0.15s both;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent-grad);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 16px var(--accent-glow);
+      flex-shrink: 0;
+    }
+
+    .brand-mark svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    .brand-wordmark {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 800;
+      font-size: 16.5px;
+      letter-spacing: 0.01em;
+      color: var(--text-primary);
+    }
+
+    .brand-content h1 {
+      font-family: 'DM Sans', sans-serif;
+      font-size: clamp(26px, 3vw, 33px);
+      font-weight: 700;
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+      animation: riseIn 0.6s cubic-bezier(.22, 1, .36, 1) 0.28s both;
+    }
+
+    .brand-content h1 span {
+      background: var(--accent-grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .brand-content > p {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      max-width: 270px;
+      margin-bottom: 34px;
+      animation: riseIn 0.6s cubic-bezier(.22, 1, .36, 1) 0.38s both;
+    }
+
+    .stat-row {
+      display: flex;
+      gap: 22px;
+      margin-bottom: 30px;
+      animation: riseIn 0.6s cubic-bezier(.22, 1, .36, 1) 0.46s both;
+    }
+
+    .stat-item .num {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: 19px;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .stat-item .lbl {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .social-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .social-stack-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-sub);
+      color: rgba(240, 238, 255, 0.88);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.22s, border-color 0.22s, transform 0.18s, box-shadow 0.22s;
+      width: 100%;
+      backdrop-filter: blur(6px);
+      animation: riseIn 0.5s cubic-bezier(.22, 1, .36, 1) both;
+    }
+
+    .social-stack-btn:nth-child(1) { animation-delay: 0.54s; }
+    .social-stack-btn:nth-child(2) { animation-delay: 0.62s; }
+    .social-stack-btn:nth-child(3) { animation-delay: 0.70s; }
+
+    .social-stack-btn:hover {
+      background: rgba(108, 99, 255, 0.12);
+      border-color: var(--border-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(108, 99, 255, 0.18);
+    }
+
+    .social-stack-btn:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .social-stack-btn svg {
+      flex-shrink: 0;
+      width: 17px;
+      height: 17px;
+    }
+
+    /* ════════════════════════════════════
+       RIGHT — FORM PANEL
+    ════════════════════════════════════ */
+    .form-panel {
+      padding: 48px 46px;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow-y: auto;
+    }
+
+    .form-head {
+      margin-bottom: 26px;
+      animation: riseIn 0.5s cubic-bezier(.22, 1, .36, 1) 0.4s both;
+    }
+
+    .form-head h2 {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 23px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .form-head p {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .tab-row {
+      display: flex;
+      background: var(--bg-input);
+      border: 1px solid var(--border-sub);
+      border-radius: var(--radius-pill);
+      padding: 4px;
+      margin-bottom: 26px;
+      gap: 4px;
+      animation: riseIn 0.5s cubic-bezier(.22, 1, .36, 1) 0.32s both;
+    }
+
+    .tab {
+      flex: 1;
+      padding: 9px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: 'Inter', sans-serif;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    .tab:hover:not(.active) {
+      color: var(--text-secondary);
+    }
+
+    .tab.active {
+      background: var(--accent-grad);
+      color: #fff;
+      box-shadow: 0 4px 14px var(--accent-glow);
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 22px;
+      color: var(--text-muted);
+      font-size: 11.5px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border-sub);
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .field {
+      margin-bottom: 16px;
+      animation: riseIn 0.45s cubic-bezier(.22, 1, .36, 1) both;
+    }
+
+    #form-signup .field:nth-child(1) { animation-delay: 0.5s; }
+    #form-signup .field:nth-child(2) { animation-delay: 0.56s; }
+    #form-signup .field:nth-child(3) { animation-delay: 0.62s; }
+    #form-signup .field:nth-child(4) { animation-delay: 0.68s; }
+
+    .field label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 7px;
+      letter-spacing: 0.01em;
+    }
+
+    .input-wrap {
+      position: relative;
+    }
+
+    .input-wrap input {
+      width: 100%;
+      padding: 12px 14px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-sub);
+      border-radius: var(--radius-input);
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.25s, box-shadow 0.3s, background 0.25s;
+      -webkit-appearance: none;
+    }
+
+    .input-wrap input::placeholder {
+      color: var(--text-muted);
+      opacity: 0.6;
+    }
+
+    .input-wrap input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+      background: var(--bg-input-focus);
+    }
+
+    .input-wrap input:focus + .input-icon {
+      color: var(--accent2);
+    }
+
+    .input-icon {
+      position: absolute;
+      right: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      transition: color 0.2s, transform 0.2s;
+    }
+
+    .input-icon:hover {
+      transform: translateY(-50%) scale(1.15);
+    }
+
+    .hint {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 5px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-grad);
+      border: none;
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 6px;
+      letter-spacing: -0.01em;
+      box-shadow: 0 8px 18px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      transition: opacity 0.2s, transform 0.18s, box-shadow 0.2s;
+      animation: riseIn 0.5s cubic-bezier(.22, 1, .36, 1) 0.78s both;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    }
+
+    .submit-btn:active {
+      transform: translateY(0) scale(0.99);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .server-error-banner {
+      display: none;
+      background: rgba(255, 70, 70, 0.1);
+      border: 1px solid rgba(255, 70, 70, 0.35);
+      color: #ffb3b3;
+      font-size: 13px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .server-error-banner.show {
+      display: block;
+    }
+
+    .footer-text {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 18px;
+      animation: riseIn 0.5s cubic-bezier(.22, 1, .36, 1) 0.86s both;
+    }
+
+    .footer-text a {
+      color: var(--accent2);
+      font-weight: 600;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-text a:hover {
+      color: var(--text-primary);
+    }
+
+    /* Error state */
+    .field.error .input-wrap input {
+      border-color: var(--danger);
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
+    }
+
+    .error-msg {
+      font-size: 11.5px;
+      color: var(--danger);
+      margin-top: 5px;
+      display: none;
+    }
+
+    .field.error .error-msg {
+      display: block;
+    }
+
+    /* Default: icon-only social row is mobile-only, hidden elsewhere */
+    .icon-social-row {
+      display: none;
+    }
+
+    /* ════════════════════════════════════
+       SHORT-VIEWPORT OVERRIDE
+       Width-based breakpoints alone miss landscape phones and
+       short windows. Below 560px of height, force the compact
+       single-column treatment regardless of width, and let the
+       shell scroll internally rather than overflow the viewport.
+    ════════════════════════════════════ */
+    @media (max-height: 560px) {
+      .auth-page {
+        align-items: stretch;
+        padding: 8px;
+      }
+
+      .shell {
+        grid-template-columns: 1fr;
+        min-height: unset;
+        max-height: calc(100vh - 16px);
+        overflow-y: auto;
+      }
+
+      .brand-panel {
+        padding: 14px 22px;
+        min-height: unset;
+        border-right: none;
+        border-bottom: 1px solid var(--border-sub);
+        flex-direction: row;
+        align-items: center;
+        flex-shrink: 0;
+      }
+
+      .orb-3 {
+        display: none;
+      }
+
+      .brand-content > h1,
+      .brand-content > p,
+      .stat-row,
+      .social-stack {
+        display: none;
+      }
+
+      .form-panel {
+        padding: 16px 22px 20px;
+        overflow-y: visible;
+      }
+
+      .form-head {
+        margin-bottom: 12px;
+      }
+
+      .form-head p {
+        display: none;
+      }
+
+      .tab-row {
+        margin-bottom: 12px;
+      }
+
+      .divider {
+        margin-bottom: 12px;
+      }
+
+      .field {
+        margin-bottom: 10px;
+      }
+
+      .icon-social-row {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+
+      .icon-social-btn {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 9px;
+        border-radius: var(--radius-pill);
+        background: var(--bg-input);
+        border: 1px solid var(--border-sub);
+        cursor: pointer;
+      }
+
+      .icon-social-btn svg {
+        width: 16px;
+        height: 16px;
+      }
+
+      .submit-btn {
+        padding: 11px;
+        margin-top: 2px;
+      }
+
+      .footer-text {
+        margin-top: 10px;
+      }
+    }
+
+    /* ════════════════════════════════════
+       RESPONSIVE
+       Mobile is a restructure, not a shrink: the brand panel
+       collapses from a hero section into a slim logo bar so the
+       wordmark and the submit button both sit inside one viewport
+       without scrolling. Social buttons move to the form panel,
+       where they read naturally as the primary auth surface.
+    ════════════════════════════════════ */
+    @media (max-width: 760px) {
+      .shell {
+        grid-template-columns: 1fr;
+        max-width: 460px;
+        min-height: unset;
+        border-radius: 22px;
+      }
+
+      /* Brand panel: hero → compact logo bar. No headline, no
+         copy, no stats, no socials — just identity, in one row. */
+      .brand-panel {
+        padding: 18px 22px;
+        min-height: unset;
+        border-right: none;
+        border-bottom: 1px solid var(--border-sub);
+        flex-direction: row;
+        align-items: center;
+      }
+
+      .orb {
+        filter: blur(40px);
+        opacity: 0.6;
+      }
+
+      .orb-1 { width: 200px; height: 200px; top: -90px; left: -60px; }
+      .orb-2 { width: 160px; height: 160px; bottom: -90px; right: -50px; }
+      .orb-3 { display: none; }
+
+      .brand-row {
+        margin-bottom: 0;
+        animation: none;
+      }
+
+      .brand-content > h1,
+      .brand-content > p,
+      .stat-row,
+      .social-stack {
+        display: none;
+      }
+
+      /* Socials stay on the brand panel for tablet/desktop only.
+         On mobile we don't relocate them — vertical space is the
+         scarce resource, and email/password is the primary path.
+         A compact icon-only row keeps the option without the cost
+         of three full-width labeled buttons. */
+      .form-panel {
+        padding: 24px 22px 28px;
+      }
+
+      .form-head {
+        margin-bottom: 18px;
+      }
+
+      .tab-row {
+        margin-bottom: 18px;
+      }
+
+      .field {
+        margin-bottom: 13px;
+      }
+
+      .row-2 {
+        grid-template-columns: 1fr;
+        gap: 13px;
+      }
+
+      .submit-btn {
+        padding: 13px;
+        margin-top: 4px;
+      }
+
+      .footer-text {
+        margin-top: 14px;
+      }
+
+      .divider {
+        margin-bottom: 16px;
+      }
+
+      /* Compact icon-only social row replaces the full-width
+         labeled buttons that lived on the brand panel */
+      .icon-social-row {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 16px;
+      }
+
+      .icon-social-btn {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 11px;
+        border-radius: var(--radius-pill);
+        background: var(--bg-input);
+        border: 1px solid var(--border-sub);
+        cursor: pointer;
+        transition: background 0.2s, border-color 0.2s;
+      }
+
+      .icon-social-btn:active {
+        background: rgba(108, 99, 255, 0.12);
+        border-color: var(--border-hover);
+      }
+
+      .icon-social-btn svg {
+        width: 18px;
+        height: 18px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .auth-page {
+        padding: 0;
+      }
+
+      .shell {
+        border-radius: 0;
+        min-height: 100vh;
+      }
+
+      .form-panel {
+        padding: 20px 20px 24px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      
+    }
+  

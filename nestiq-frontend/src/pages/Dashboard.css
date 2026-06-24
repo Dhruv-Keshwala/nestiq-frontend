@@ -1,0 +1,149 @@
+/* ════════════════════════════════════════════════════════════════
+   NESTIQ — Dashboard Shell Styles
+   Placeholder home screen shown after login. Will be replaced by
+   the real listings/matching dashboard as those pages are built.
+   ════════════════════════════════════════════════════════════════ */
+
+.dashboard-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.dashboard-page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 15% 10%, rgba(108, 99, 255, 0.14) 0%, transparent 55%),
+    radial-gradient(circle at 90% 90%, rgba(139, 124, 255, 0.1) 0%, transparent 55%), var(--bg-page);
+  z-index: 0;
+}
+
+.dashboard-topbar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 32px;
+  border-bottom: 1px solid var(--border-sub);
+  background: rgba(15, 15, 30, 0.6);
+  backdrop-filter: blur(20px);
+}
+
+.dashboard-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dashboard-brand-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: var(--accent-grad);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.dashboard-brand-mark svg {
+  width: 18px;
+  height: 18px;
+}
+
+.dashboard-brand-name {
+  font-family: "DM Sans", sans-serif;
+  font-weight: 800;
+  font-size: 15.5px;
+  letter-spacing: 0.01em;
+}
+
+.dashboard-user {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.dashboard-user-name {
+  font-size: 13.5px;
+  color: var(--text-secondary);
+}
+
+.dashboard-logout-btn {
+  padding: 9px 18px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-input);
+  border: 1px solid var(--border-sub);
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.dashboard-logout-btn:hover {
+  background: rgba(108, 99, 255, 0.12);
+  border-color: var(--border-hover);
+}
+
+.dashboard-body {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 48px 24px;
+}
+
+.dashboard-body h1 {
+  font-family: "DM Sans", sans-serif;
+  font-size: clamp(24px, 3.4vw, 32px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 10px;
+}
+
+.dashboard-body h1 span {
+  background: var(--accent-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dashboard-body p {
+  font-size: 14px;
+  color: var(--text-secondary);
+  max-width: 420px;
+  line-height: 1.6;
+}
+
+.dashboard-placeholder-card {
+  margin-top: 36px;
+  padding: 28px 32px;
+  border-radius: var(--radius-card);
+  background: var(--bg-card);
+  border: 1px solid var(--border-glass);
+  backdrop-filter: blur(20px);
+  max-width: 480px;
+}
+
+.dashboard-placeholder-card p {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .dashboard-topbar {
+    padding: 14px 18px;
+  }
+
+  .dashboard-user-name {
+    display: none;
+  }
+}
